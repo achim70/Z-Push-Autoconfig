@@ -335,7 +335,7 @@ class ZPushAutodiscover {
      */
     private function addIncomingServer($xmlResponse, $type) {
         $incoming = $xmlResponse->addChild('incomingServer');
-        $incoming->addAttribute('type', $type);
+        $incoming->addAttribute('type', strtolower($type));
         $incoming->addChild('hostname', constant('AUTO_' . $type . '_HOST'));
         $incoming->addChild('port', constant('AUTO_' . $type . '_PORT'));
 
@@ -371,7 +371,7 @@ class ZPushAutodiscover {
      */
     private function addOutgoingServer($xmlResponse) {
         $incoming = $xmlResponse->addChild('outgoingServer');
-        $incoming->addAttribute('type', 'SMTP');
+        $incoming->addAttribute('type', 'smtp');
         $incoming->addChild('hostname', constant('AUTO_SMTP_HOST'));
         $incoming->addChild('port', constant('AUTO_SMTP_PORT'));
 
@@ -407,8 +407,8 @@ class ZPushAutodiscover {
      */
     private function addCardCalDavServer($xmlResponse, $type) {
         if ($type === 'carddav') {
-            $calCard = $xmlResponse->addChild('addressbook');
-            $calCard->addAttribute('type', 'addressbook');
+            $calCard = $xmlResponse->addChild('addressBook');
+            $calCard->addAttribute('type', 'carddav');
             $serverUrl = AUTO_CARDDAV_URL;
             $authentication = AUTO_CARDDAV_AUTHENTICATION;
         } elseif ($type === 'caldav') {
