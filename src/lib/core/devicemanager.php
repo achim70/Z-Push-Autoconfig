@@ -1075,6 +1075,18 @@ class DeviceManager {
     }
 
     /**
+     * Removes a UUID from the specified folder in the loop detection data.
+     *
+     * @param string    $uuid
+     * @param string    $folderid
+     */
+    public function RemoveUuidFromLoopData($uuid, $folderid) {
+        ZLog::Write(LOGLEVEL_DEBUG, sprintf("DeviceManager->RemoveUuidFromLoopData(): removing '%s' from folder ('%s')", $uuid, $folderid));
+
+        $this->loopdetection->RemoveUuidFromData($uuid, $folderid);
+    }
+
+    /**
      * Indicates if the device needs an AS version update
      *
      * @access public

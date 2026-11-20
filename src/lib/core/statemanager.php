@@ -418,6 +418,14 @@ class StateManager {
             if ($folderid === false && $savedUuid !== false)
                 ZPush::GetStateMachine()->CleanStates($device->GetDeviceId(), IStateMachine::HIERARCHY, $savedUuid, self::FIXEDHIERARCHYCOUNTER *2);
         }
+
+        // Remove UUID from loop detection data
+        // UUID is only stored in loop data for specific folders
+        if ((!empty($folderid)) && ($savedUuid)) {
+            $dm = ZPush::GetDeviceManagerWithDevice($device);
+            $dm->RemoveUuidFromLoopData($savedUuid, $folderid);
+        }
+
         // delete this id from the uuid cache
         if ($removeFromDevice)
             return $device->SetFolderUUID(false, $folderid);

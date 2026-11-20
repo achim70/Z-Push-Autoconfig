@@ -709,6 +709,7 @@ class LoopDetection extends InterProcessData {
                 $current = array("uuid" => $uuid, "count" => $counter-1, "queued" => $queuedMessages);
 
             // old UUID in cache - the device requested a new state!!
+            ZLog::Write(LOGLEVEL_DEBUG, sprintf("LoopDetection->Detect(): Old UUID:'%s'", isset($current['uuid']) ? $current['uuid'] : 'empty'));
             if (isset($current['uuid']) && $current['uuid'] != $uuid ) {
                 ZLog::Write(LOGLEVEL_DEBUG, "LoopDetection->Detect(): UUID changed for folder");
 
@@ -977,6 +978,27 @@ class LoopDetection extends InterProcessData {
         // end exclusive block
 
         return $stat && $ok;
+    }
+
+    /**
+     * Removes UUID from folder in loop detection data, if existing.
+     *
+     * @param string    $uuid
+     * @param string    $folderid
+     */
+    public function RemoveUuidFromData($uuid, $folderid) {
+        ZLog::Write(LOGLEVEL_DEBUG, sprintf("LoopDetection->RemoveUuidFromData(): Attempting to remove '%s' from folder '%s'", $uuid, $folderid));
+        if ($this->hasData()) {
+            $loopdata = $this->getData();
+            ZLog::Write(LOGLEVEL_DEBUG, sprintf("LoopDetection->RemoveUuidFromData(): Found Device ID '%s' and user '%s'", self::$devid, self::$user));
+            $current = $loopdata[self::$devid][self::$user][$folderid];
+            if (isset($current['uuid']) && ($current['uuid'] == $uuid)) {
+                ZLog::Write(LOGLEVEL_DEBUG, sprintf("LoopDetection->RemoveUuidFromData(): Removing '%s' from folder '%s'", $uuid, $folderid));
+                unset($current['uuid']);
+                $loopdata[self::$devid][self::$user][$folderid] = $current;
+                $this->setData($loopdata);
+            }
+        }
     }
 
     /**
