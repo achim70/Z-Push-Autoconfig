@@ -428,6 +428,8 @@ class ZPushAutodiscover {
             $calCard->addChild('authentication', 'http-basic');
         } elseif ($authentication == 'digest') {
             $calCard->addChild('authentication', 'http-digest');
+        } else {
+            throw new ZPushException(sprintf('Unknown authentication type %s!', $authentication));
         }
 
         $calCard->addChild('serverURL', $serverUrl);
