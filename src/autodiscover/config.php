@@ -138,8 +138,8 @@
  */
 
     // Replace ical.example.com with the URL of your CardDav server
-    // Uncomment the following line if you use a CardDav server
-    //define('AUTO_CARDDAV_URL', 'https://ical.example.com/adressbooks/%EMAILADDRESS%/standard/');
+    // Uncomment the following line if you want to include a CardDav server in the output XML
+    //define('AUTO_CARDDAV_URL', 'https://ical.example.com/adressbooks/');
 
     // Defines the authentication type
     // Possible values are:
@@ -152,8 +152,8 @@
  */
 
     // Replace ical.example.com with the URL of your CalDav server
-    // Uncomment the following line if you use a CalDav server
-    //define('AUTO_CALDAV_URL', 'https://ical.example.com/calendars/%EMAILADDRESS%/standard/');
+    // Uncomment the following line if you want to include a CalDav server in the output XML
+    //define('AUTO_CALDAV_URL', 'https://ical.example.com/calendars/');
 
     // Defines the authentication type
     // Possible values are:
